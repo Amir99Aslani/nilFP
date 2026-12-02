@@ -1,6 +1,6 @@
 export const home = {
   meta: { title: 'NIL FARASOYE PARS | Global Trade & Business Partnerships', description: 'Nil Farasoye Pars provides a platform to explore international transportation solutions and connect businesses across global markets.' },
-  hero: { title: 'A Broader Vision for Global Trade Opportunities', cardTitle: 'International Logistics & Transportation', text: 'Nil Farasoye Pars provides a platform to explore \n international transportation solutions and connect businesses across global markets.', about: 'About the Company', cta: 'Submit a Partnership Request' },
+  hero: { title: 'A Broader Vision for Global Trade Opportunities', cardTitle: 'International Logistics & Transportation', text: 'Nil Farasoye Pars provides a platform to explore \n international transportation solutions and connect businesses across global markets.', about: 'About the Company', cta: 'Partnership Request' },
   intro: { title: 'Business Connections with a Vision', text: 'Nil Farasoye Pars presents this website as a starting point for connecting with buyers, suppliers, and businesses interested in collaboration. Our goal is to introduce business capabilities and provide a platform for dialogue with business professionals. Detailed information about our business activities and company track record will be completed once officially verified.', about: 'About NFP', cta: 'Collaboration Opportunities' },
   activities: {
     title: 'Exploring NFP’s Business Activities',
@@ -31,12 +31,15 @@ export const home = {
     title: 'From Opportunity Discovery to Business Partnership',
     text: 'At Nil Farasoye Pars, every partnership begins with understanding needs and exploring market potential. From the initial connection to defining a shared opportunity, each step is transparent and aligned with the business goals of both parties.',
     steps: [
-      { title: 'Follow-up & Development', text: 'Following mutual agreement, the process of follow-up and business relationship development continues.' },
-      { title: 'Partnership Proposal', text: 'An initial framework for collaboration and the next steps are defined based on your inquiry.' },
-      { title: 'Business Partner Matching', text: 'Potential connections with relevant suppliers, buyers, or business partners are assessed.' },
-      { title: 'Market Needs Assessment', text: 'Business needs, initial potential, and suitable areas for collaboration are evaluated.' },
+      // reading order: step 1 first (LTR pages show it on the left, RTL pages on the right)
       { title: 'Submit a Request', text: 'Share your product, target market, and preferred type of collaboration with us.' },
+      { title: 'Market Needs Assessment', text: 'Business needs, initial potential, and suitable areas for collaboration are evaluated.' },
+      { title: 'Business Partner Matching', text: 'Potential connections with relevant suppliers, buyers, or business partners are assessed.' },
+      { title: 'Partnership Proposal', text: 'An initial framework for collaboration and the next steps are defined based on your inquiry.' },
+      { title: 'Follow-up & Development', text: 'Following mutual agreement, the process of follow-up and business relationship development continues.' },
     ],
+    prev: 'Previous step',
+    next: 'Next step',
   },
   cta: { title: 'The World Is Full of Opportunities', text: 'From exploring markets to building business connections, every journey can be the beginning of an international partnership.', button: 'Start a Connection' },
   faq: {

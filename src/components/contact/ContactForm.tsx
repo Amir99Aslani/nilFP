@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { FaChevronDown } from '@react-icons/all-files/fa/FaChevronDown';
 import { createContactSchema, REQUEST_TYPE_VALUES, type ContactInput } from '@/lib/contact-schema';
 import type { Content } from '@/content';
+import type { CountryOption } from '@/lib/countries';
 import c from './Contact.module.scss';
 
 function Field({
@@ -37,7 +38,15 @@ function Field({
   );
 }
 
-export default function ContactForm({ copy: f, defaults }: { copy: Content['contact']['form']; defaults?: Partial<ContactInput> }) {
+export default function ContactForm({
+  copy: f,
+  countries,
+  defaults,
+}: {
+  copy: Content['contact']['form'];
+  countries: CountryOption[]; // built on the server: getCountryOptions(htmlLang)
+  defaults?: Partial<ContactInput>;
+}) {
   const schema = useMemo(() => createContactSchema(f.errors), [f.errors]);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [serverError, setServerError] = useState('');
@@ -115,7 +124,17 @@ export default function ContactForm({ copy: f, defaults }: { copy: Content['cont
 
       <div className={c.row}>
         <Field id="country" label={f.fields.country.label} error={errors.country?.message}>
-          <input id="country" className={c.input} placeholder={f.fields.country.placeholder} autoComplete="country-name" {...register('country')} {...aria('country')} />
+          <div className={c.selectWrap}>
+            <select id="country" className={c.input} autoComplete="country-name" {...register('country')} {...aria('country')}>
+              <option value="">{f.fields.country.placeholder}</option>
+              {countries.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <FaChevronDown className={c.chevron} size={14} aria-hidden="true" />
+          </div>
         </Field>
         <Field id="company" label={f.fields.company.label} error={errors.company?.message}>
           <input id="company" className={c.input} placeholder={f.fields.company.placeholder} autoComplete="organization" {...register('company')} {...aria('company')} />
@@ -133,7 +152,8 @@ export default function ContactForm({ copy: f, defaults }: { copy: Content['cont
         {isSubmitting ? f.sending : f.submit}
       </button>
 
-      <div aria-live="polite">
+      {/* display: contents while empty, so it adds no extra flex gap under the button */}
+      <div aria-live="polite" className={c.live}>
         {status === 'success' && <p className={c.statusOk}>{f.success}</p>}
         {status === 'error' && <p className={c.error}>{serverError}</p>}
       </div>

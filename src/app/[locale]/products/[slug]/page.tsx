@@ -14,7 +14,8 @@ import { FaTruck } from '@react-icons/all-files/fa/FaTruck';
 import { images } from '@/content/images';
 import { getContent, getProduct } from '@/content';
 import { en } from '@/content/en';
-import { isLocale, locales } from '@/i18n/config';
+import { isLocale, localeMeta, locales } from '@/i18n/config';
+import { getCountryOptions } from '@/lib/countries';
 import { pageMetadata } from '@/lib/metadata';
 import LocaleLink from '@/components/LocaleLink';
 import FaqList from '@/components/home/FaqList';
@@ -162,7 +163,7 @@ export default async function ProductPage({ params }: Props) {
                         </ul>
                     </div>
                     <div data-reveal="up">
-                        <ContactForm copy={c.contact.form} defaults={{ type: product.quoteType, message: `Product: ${product.name}\n\n` }} />
+                        <ContactForm copy={c.contact.form} countries={getCountryOptions(localeMeta[locale].htmlLang)} defaults={{ type: product.quoteType, message: `Product: ${product.name}\n\n` }} />
                     </div>
                 </div>
             </section>

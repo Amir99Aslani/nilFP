@@ -4,13 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { FaChevronLeft } from '@react-icons/all-files/fa/FaChevronLeft';
+import { FaChevronRight } from '@react-icons/all-files/fa/FaChevronRight';
 import { images } from '@/content/images';
 import s from './Home.module.scss';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Props = {
-    process: { title: string; text: string; steps: { title: string; text: string }[] };
+    process: { title: string; text: string; steps: { title: string; text: string }[]; prev: string; next: string };
 };
 
 const ROPE_LIFT = 4; // rope length (px) while the hook is pulled up and travelling
@@ -31,7 +33,9 @@ const GRAB_EASE = 'back.out(1.8)'; // rope and card share it, so they move as on
 export default function ProcessSection({ process }: Props) {
     const { title, text, steps } = process;
     const count = steps.length;
-    const [active, setActive] = useState(count - 1); // same as the design: the last card starts active
+    // Steps are in reading order: step 1 sits on the left in LTR languages and on the right in Persian/Arabic
+    // (the grid simply follows the page direction). Step 1 starts active.
+    const [active, setActive] = useState(0);
 
     const sectionRef = useRef<HTMLElement>(null);
     const railRef = useRef<HTMLDivElement>(null);
@@ -170,11 +174,6 @@ export default function ProcessSection({ process }: Props) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [active]);
 
-    // [responsive] on phones the track starts at the first card
-    useEffect(() => {
-        if (window.matchMedia(MOBILE).matches) setActive(0);
-    }, []);
-
     useEffect(
         () => () => {
             timeline.current?.kill();
@@ -263,7 +262,7 @@ export default function ProcessSection({ process }: Props) {
                 <h2 className={s.h2}>{title}</h2>
                 <p className={s.lead}>{text}</p>
 
-                <div ref={railRef} className={s.steps} data-keep-layout>
+                <div ref={railRef} className={s.steps}>
                     {/* Crane trolley + hook (decorative) */}
                     <div ref={hookRef} className={s.hook} aria-hidden="true">
                         <span className={s.trolley} />
@@ -293,7 +292,11 @@ export default function ProcessSection({ process }: Props) {
                                 onFocus={() => setActive(i)}
                                 onClick={() => setActive(i)}
                                 onKeyDown={(e) => {
-                                    const next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : i;
+                                    // the arrow that points to the next step: right in LTR, left in RTL
+                                    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+                                    const fwd = rtl ? 'ArrowLeft' : 'ArrowRight';
+                                    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
+                                    const next = e.key === fwd ? i + 1 : e.key === back ? i - 1 : i;
                                     if (next !== i && next >= 0 && next < count) cardRefs.current[next]?.focus();
                                 }}
                             >
@@ -305,8 +308,18 @@ export default function ProcessSection({ process }: Props) {
                     </div>
                 </div>
 
-                {/* [responsive] pagination dots, phones only */}
+                {/* [responsive] phones only: previous / next arrows around the pagination dots.
+                    The arrows point the way the cards move, so they mirror in RTL (see .arrow in the SCSS). */}
                 <div className={s.dots}>
+                    <button
+                        type="button"
+                        className={s.arrow}
+                        aria-label={process.prev}
+                        disabled={active === 0}
+                        onClick={() => goTo(active - 1)}
+                    >
+                        <FaChevronLeft size={14} aria-hidden="true" />
+                    </button>
                     {steps.map((step, i) => (
                         <button
                             key={step.title}
@@ -318,6 +331,15 @@ export default function ProcessSection({ process }: Props) {
                             onClick={() => goTo(i)}
                         />
                     ))}
+                    <button
+                        type="button"
+                        className={s.arrow}
+                        aria-label={process.next}
+                        disabled={active === count - 1}
+                        onClick={() => goTo(active + 1)}
+                    >
+                        <FaChevronRight size={14} aria-hidden="true" />
+                    </button>
                 </div>
             </div>
         </section>

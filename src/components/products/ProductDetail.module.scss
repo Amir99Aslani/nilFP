@@ -29,7 +29,7 @@
 .introText { display: flex; flex-direction: column; align-items: flex-start; }
 .tag { display: inline-block; padding: 4px 14px; border: 1px solid $sand; border-radius: 50px; background: $ivory; color: $wine; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
 .introText h1 { font-size: clamp(28px, 2.9vw, 40px); font-weight: 800; line-height: 1.25; color: #000; margin-bottom: 20px; }
-.lead { font-size: 20px; color: $body; text-align: justify; margin-bottom: 28px; }
+.lead { font-size: 20px; color: $body; text-align: start; margin-bottom: 28px; }
 .specs { width: 100%; margin: 0 0 32px; }
 .spec { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid $input-border; }
 .spec dt { font-size: 16px; font-weight: 700; color: $heading; }
@@ -61,7 +61,7 @@
 .row { display: grid; grid-template-columns: 40px minmax(160px, 331px) 1fr; gap: 24px; align-items: start; padding: 32px 0; border-bottom: 1px solid $subtle; }
 .num { font-size: 24px; font-weight: 700; line-height: 1.4; color: $gold; }
 .row h3 { font-size: 24px; font-weight: 700; line-height: 1.4; color: $white; }
-.row p { font-size: 20px; line-height: 1.5; color: $subtle; text-align: justify; }
+.row p { font-size: 20px; line-height: 1.5; color: $subtle; text-align: start; }
 
 /* ===== How a request works ===== */
 .how { margin-top: $section-gap; }
@@ -105,7 +105,7 @@
 .faqList summary::-webkit-details-marker { display: none; }
 .faqList summary::after { content: '+'; font-size: 28px; font-weight: 400; flex-shrink: 0; }
 .faqList details[open] summary::after { content: '\2212'; }
-.faqList details p { font-size: 16px; line-height: 32px; text-align: justify; color: $ink; }
+.faqList details p { font-size: 16px; line-height: 32px; text-align: start; color: $ink; }
 
 /* ===== Laptop (901 - 1279) ===== */
 @include laptop {
@@ -194,4 +194,17 @@
   .faqList details[open] summary { min-height: 56px; }
   .faqList summary::after { font-size: 24px; }
   .faqList details p { font-size: 14px; line-height: 1.7; }
+}
+
+/* FAQ open item (designer note): the first question is rounded on every corner; the next ones sit right
+   under a divider, so only their bottom corners stay rounded. Neutral, lighter divider. */
+.faqList details {
+  border-bottom-color: $faq-line;
+}
+.faqList details[open] {
+  border-bottom-color: transparent;
+  border-radius: 0 0 $r-sm $r-sm;
+}
+.faqList details[open]:first-child {
+  border-radius: $r-sm;
 }

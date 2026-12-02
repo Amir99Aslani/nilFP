@@ -10,7 +10,7 @@ export const about = {
   meaning: {
     title: 'Building Meaningful Business Relationships',
     text: 'Nil Farasoye Pars provides a platform for exploring international collaboration opportunities, built on dialogue and a clear understanding of business needs. We believe every successful collaboration begins with clarity about needs, expectations and the path ahead. This website is a starting point for connecting with buyers, suppliers and organizations interested in collaboration.',
-    cta: 'Let’s Discuss Your Collaboration Opportunity',
+    cta: 'Collaboration Opportunities',
   },
   principles: {
     title: 'Professional Collaboration Begins with Transparency',

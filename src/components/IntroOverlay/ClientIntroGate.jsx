@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import IntroOverlay from "./IntroOverlay";
 
@@ -47,6 +47,23 @@ export default function ClientIntroGate({ children, header, footer }) {
     useEffect(() => {
         if (revealed) signalDone();
     }, [revealed, pathname]);
+
+    // A new page always opens at the top. Next's own reset could end up mid-page (smooth scrolling + the
+    // page height changing while GSAP sets its start states). Back/forward keeps the browser's position,
+    // and links with a #hash (e.g. /about#areas) are left alone.
+    const isFirstPath = useRef(true);
+    const fromHistory = useRef(false);
+    useEffect(() => {
+        const onPop = () => { fromHistory.current = true; };
+        window.addEventListener("popstate", onPop);
+        return () => window.removeEventListener("popstate", onPop);
+    }, []);
+    useEffect(() => {
+        if (isFirstPath.current) { isFirstPath.current = false; return; }
+        if (fromHistory.current) { fromHistory.current = false; return; }
+        if (window.location.hash) return;
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, [pathname]);
 
     return (
         <>

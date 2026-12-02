@@ -284,6 +284,10 @@
   cursor: progress;
 }
 
+.live {
+  display: contents;
+}
+
 .statusOk {
   font-size: 14px;
   line-height: 1.6;
@@ -400,7 +404,7 @@
 .faqList details p {
   font-size: 16px;
   line-height: 32px;
-  text-align: justify;
+  text-align: start;
   color: $ink;
 }
 
@@ -489,6 +493,16 @@
     line-height: 1.4;
     text-align: end;
   }
+  /* Latin pages: values like the working hours are long, so the title sits on its own line and the
+     value goes under it (the Persian layout already fits on one row and stays as it is) */
+  :global(html[dir='ltr']) .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  :global(html[dir='ltr']) .card p {
+    text-align: start;
+  }
 
   .formBand {
     margin-top: 56px;
@@ -570,4 +584,17 @@
     font-size: 14px;
     line-height: 1.7;
   }
+}
+
+/* FAQ open item (designer note): the first question is rounded on every corner; the next ones sit right
+   under a divider, so only their bottom corners stay rounded. Neutral, lighter divider. */
+.faqList details {
+  border-bottom-color: $faq-line;
+}
+.faqList details[open] {
+  border-bottom-color: transparent;
+  border-radius: 0 0 $r-sm $r-sm;
+}
+.faqList details[open]:first-child {
+  border-radius: $r-sm;
 }

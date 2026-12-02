@@ -43,7 +43,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     const meta = localeMeta[locale];
 
     return (
-        <html lang={meta.htmlLang} dir={meta.dir} className={`${peyda.variable} ${openSans.variable} ${notoArabic.variable}`}>
+        // data-scroll-behavior: lets Next turn smooth scrolling off while it resets the scroll on navigation
+        <html lang={meta.htmlLang} dir={meta.dir} data-scroll-behavior="smooth" className={`${peyda.variable} ${openSans.variable} ${notoArabic.variable}`}>
             <body suppressHydrationWarning>
                 {/* outside the gate: the gate hides its children until the intro reveals the page */}
                 <NavigationLoader />

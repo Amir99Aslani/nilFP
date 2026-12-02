@@ -19,7 +19,7 @@ export const contact = {
       type: { label: 'نوع درخواست', placeholder: 'انتخاب کنید' },
       email: { label: 'ایمیل', placeholder: 'name@company.com' },
       phone: { label: 'شماره تماس', placeholder: 'با کد کشور' },
-      country: { label: 'کشور / مقصد تحویل', placeholder: 'مقصد موردنظر' },
+      country: { label: 'کشور / مقصد تحویل', placeholder: 'انتخاب کشور' },
       company: { label: 'نام شرکت', placeholder: 'نام مجموعه' },
       message: { label: 'شرح درخواست', placeholder: 'مشخصات، نیازها و جزئیات مرتبط با درخواست خود را بنویسید...' },
     },

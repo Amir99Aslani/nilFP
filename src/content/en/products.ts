@@ -12,6 +12,7 @@ export const products = {
   areas: {
     title: 'Our Areas of Activity',
     search: 'Search areas of activity…',
+    clear: 'Clear search',
     empty: 'No area matches your search.',
     showAll: 'Show all',
     showLess: 'Show less',

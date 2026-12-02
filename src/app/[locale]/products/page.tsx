@@ -33,6 +33,12 @@ export default async function ProductsPage({ params }: Props) {
         <>
             <PageAnimations />
 
+            {/* The hero artwork is a CSS background, which the browser finds late (only after the CSS is parsed).
+                Preloading it starts the download with the HTML. React moves these links into <head>. */}
+            <link rel="preload" as="image" href={images.productsHero} media="(min-width: 901px)" fetchPriority="high" />
+            <link rel="preload" as="image" href={images.productsHeroMobile} media="(max-width: 900px)" fetchPriority="high" />
+            <link rel="preload" as="image" href={images.productsBoxes} fetchPriority="high" />
+
             {/* Hero: container artwork + five product boxes */}
             <section
                 className={p.hero}
@@ -63,7 +69,7 @@ export default async function ProductsPage({ params }: Props) {
                 <ProductsBrowser
                     categories={areas.categories}
                     items={areas.items}
-                    labels={{ search: areas.search, empty: areas.empty, showAll: areas.showAll, showLess: areas.showLess, request: areas.request }}
+                    labels={{ search: areas.search, clear: areas.clear, empty: areas.empty, showAll: areas.showAll, showLess: areas.showLess, request: areas.request }}
                 />
             </section>
 

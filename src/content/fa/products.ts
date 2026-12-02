@@ -12,6 +12,7 @@ export const products = {
   areas: {
     title: 'حوزه‌های فعالیت ما',
     search: 'جست‌وجوی حوزه فعالیت...',
+    clear: 'پاک کردن جست‌وجو',
     empty: 'حوزه‌ای با این جست‌وجو پیدا نشد.',
     showAll: 'نمایش همه',
     showLess: 'نمایش کمتر',

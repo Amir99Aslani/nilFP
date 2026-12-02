@@ -18,7 +18,7 @@ export const contact = {
       type: { label: 'Request Type', placeholder: 'Select' },
       email: { label: 'Email', placeholder: 'name@company.com' },
       phone: { label: 'Phone Number', placeholder: 'Include the country code' },
-      country: { label: 'Country / Destination', placeholder: 'Target destination' },
+      country: { label: 'Country / Destination', placeholder: 'Select a country' },
       company: { label: 'Company Name', placeholder: 'Company or organization' },
       message: { label: 'Request Details', placeholder: 'Write the specifications, needs and details of your request…' },
     },

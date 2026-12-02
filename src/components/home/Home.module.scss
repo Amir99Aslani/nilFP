@@ -75,7 +75,10 @@
 
 .heroMedia {
   position: relative;
-  height: 712px;
+  // 712 on a tall screen; on shorter ones (1440 x 900 laptops) the whole first section fits on screen:
+  // 100svh - header (80) - top padding (56) - title (~62 + 40) - a little air
+  height: clamp(440px, calc(100svh - 270px), 712px);
+  isolation: isolate; // own layer: stops the rounded clip from leaving a 1px photo edge around the card
   border-radius: $r-lg;
   overflow: hidden;
   text-align: start;
@@ -113,8 +116,9 @@
 
 .heroCard {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  // 1px past the rounded edge: at fractional sizes the photo showed as a thin border around the card
+  right: -1px;
+  bottom: -1px;
   width: min(50%, 840px);
   background: $hero-bg; // the "cut-out": the panel itself is the notch
   padding: 32px 32px 28px;
@@ -187,7 +191,7 @@
 
 .introGrid p {
   margin-bottom: 32px;
-  text-align: justify;
+  text-align: start;
 }
 
 .introImg {
@@ -295,6 +299,11 @@
 
 .trustImg {
   height: 700px;
+  // the container hangs from the band above: keep the rope's top at the top of the box, otherwise
+  // object-fit: contain centres it and a gap opens under the band on narrower screens (1440)
+  .img {
+    object-position: 50% 0;
+  }
   @include mobile {
     height: 380px;
   }
@@ -305,7 +314,7 @@
 }
 
 .trustGrid p {
-  text-align: justify;
+  text-align: start;
   margin-bottom: 32px;
 }
 
@@ -596,6 +605,10 @@
   display: none;
 }
 
+.arrow {
+  display: none;
+}
+
 .showAll {
   display: none;
 }
@@ -672,7 +685,7 @@
   .heroCard p {
     font-size: 14px;
     margin-bottom: 20px;
-    text-align: justify;
+    text-align: start;
   }
 
   /* Intro: picture first */
@@ -773,6 +786,10 @@
   .trustGrid .btn {
     width: 100%;
   }
+  // the dark process band follows: without this the button touched it
+  .trust + .dark {
+    margin-top: 56px;
+  }
 
   /* Process: one card at a time, hook stays in the centre */
   .steps {
@@ -783,7 +800,10 @@
   .track {
     position: relative;
     display: flex;
-    gap: 16px;
+    gap: 12px;
+    // the neighbouring cards peek in at both sides, so it is clear the row can be swiped
+    padding-inline: 9%;
+    scroll-padding-inline: 9%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -802,7 +822,7 @@
     height: 42px;
   }
   .step {
-    flex: 0 0 100%;
+    flex: 0 0 82%;
     min-height: 0;
     padding: 24px 16px;
     scroll-snap-align: center;
@@ -821,6 +841,7 @@
   .dots {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 12px;
     margin-top: 24px;
   }
@@ -836,6 +857,28 @@
   }
   .dot[data-active='true'] {
     background: $white;
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-inline: 4px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 50%;
+    background: transparent;
+    color: $white;
+    cursor: pointer;
+    transition: opacity .2s, border-color .2s;
+  }
+  .arrow:disabled {
+    opacity: .3;
+    cursor: default;
+  }
+  // RTL: "previous" sits on the right and points right
+  :global(html[dir='rtl']) .arrow svg {
+    transform: scaleX(-1);
   }
 
   /* CTA */
@@ -883,4 +926,17 @@
     min-height: 72px;
     gap: 16px;
   }
+}
+
+/* FAQ open item (designer note): the first question is rounded on every corner; the next ones sit right
+   under a divider, so only their bottom corners stay rounded. Neutral, lighter divider. */
+.faqList details {
+  border-bottom-color: $faq-line;
+}
+.faqList details[open] {
+  border-bottom-color: transparent;
+  border-radius: 0 0 $r-sm $r-sm;
+}
+.faqList details[open]:first-child {
+  border-radius: $r-sm;
 }

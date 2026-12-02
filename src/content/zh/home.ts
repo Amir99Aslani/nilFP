@@ -7,7 +7,7 @@ export const home = {
     cardTitle: '国际运输与物流',
     text: 'Nil Farasoye Pars 致力于提供国际运输解决方案，促进企业之间的联系，拓展全球市场合作机会。',
     about: '了解公司',
-    cta: '提交合作申请',
+    cta: '合作申请',
   },
   intro: {
     title: '以更广阔的视野拓展商业联系',
@@ -46,12 +46,15 @@ export const home = {
     title: '从发现商机到建立商业合作',
     text: '在 Nil Farasoye Pars，每一次合作都始于了解需求和评估市场潜力。从初步沟通到明确共同商机，整个流程保持透明，并以双方的商业目标为基础。',
     steps: [
-      { title: '跟进与拓展', text: '在双方达成一致后，持续跟进并推动商业关系的发展。' },
-      { title: '制定合作方案', text: '根据申请内容，明确初步合作框架及后续步骤。' },
-      { title: '匹配商业伙伴', text: '评估与相关供应商、采购商或合作伙伴建立联系的可能性。' },
-      { title: '评估市场需求', text: '分析商业需求、初步合作潜力及适合开展合作的领域。' },
+      // reading order: step 1 first (LTR pages show it on the left, RTL pages on the right)
       { title: '提交合作申请', text: '向我们说明您的产品、目标市场以及期望的合作方式。' },
+      { title: '评估市场需求', text: '分析商业需求、初步合作潜力及适合开展合作的领域。' },
+      { title: '匹配商业伙伴', text: '评估与相关供应商、采购商或合作伙伴建立联系的可能性。' },
+      { title: '制定合作方案', text: '根据申请内容，明确初步合作框架及后续步骤。' },
+      { title: '跟进与拓展', text: '在双方达成一致后，持续跟进并推动商业关系的发展。' },
     ],
+    prev: '上一步',
+    next: '下一步',
   },
   cta: {
     title: '世界，蕴藏无限商机',

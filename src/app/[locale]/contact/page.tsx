@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { images } from '@/content/images';
 import { getContent } from '@/content';
-import { isLocale } from '@/i18n/config';
+import { isLocale, localeMeta } from '@/i18n/config';
+import { getCountryOptions } from '@/lib/countries';
 import { pageMetadata } from '@/lib/metadata';
 import FaqList from '@/components/home/FaqList';
 import PageAnimations from '@/components/home/PageAnimations';
@@ -64,7 +65,7 @@ export default async function ContactPage({ params }: Props) {
                     </div>
                     <div className={c.stage}>
                         <img className={c.art} src={images.contactArt} alt="" />
-                        <ContactForm copy={contact.form} />
+                        <ContactForm copy={contact.form} countries={getCountryOptions(localeMeta[locale].htmlLang)} />
                     </div>
                 </div>
             </section>
