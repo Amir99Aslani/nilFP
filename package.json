@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "admin:create": "node --env-file=.env.local scripts/create-admin.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -19,7 +20,10 @@
     "@radix-ui/react-visually-hidden": "^1.2.4",
     "@react-icons/all-files": "^4.1.0",
     "axios": "^1.13.5",
+    "bcryptjs": "^3.0.3",
     "gsap": "^3.15.1",
+    "jose": "^6.3.1",
+    "mongoose": "^9.13.4",
     "next": "16.4.5",
     "next-seo": "^7.0.1",
     "react": "19.3.0",
@@ -29,6 +33,7 @@
     "react-hot-toast": "^2.6.0",
     "react-to-print": "^3.3.0",
     "sass": "^1.97.3",
+    "server-only": "^0.0.1",
     "slugify": "^1.6.6",
     "styled-components": "^6.3.9",
     "swiper": "^12.0.3",
